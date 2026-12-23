@@ -26,13 +26,13 @@ button.q{display:block;margin:16px auto 0;font-size:17px;min-height:44px;padding
 .row{display:flex;gap:8px;justify-content:center;margin-top:16px;width:min(440px,92vw)}
 .row button{flex:1;font-size:17px;line-height:1.15;min-height:56px;padding:8px 6px;border-radius:14px;background:#0b1440d0;box-shadow:inset 0 0 0 2px #ffffff45}
 small{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;opacity:.85}
-#menu .row.two{margin-top:8px}#menu .two button{margin:0;min-height:46px;font-size:16px}#over .row{margin-top:0}#over p{margin:0}#chal{color:var(--gold);font-size:19px}
+#bXmas{display:block;margin:12px auto 0;font-size:23px;line-height:1.1;padding:10px 26px;background:#ffc84a;color:#4a1206;box-shadow:0 6px 0 #b8781a}#bXmas small{display:block;font:800 14px/1.3 Nunito,system-ui,sans-serif}#bXmas[hidden]{display:none}#menu .row.two{margin-top:8px}#menu .two button{margin:0;min-height:46px;font-size:16px}#over .row{margin-top:0}#over p{margin:0}#chal{color:var(--gold);font-size:19px}
 #goal{position:absolute;left:16px;top:82px;font:400 18px/1 "Lilita One",sans-serif;text-shadow:0 2px 0 #0b1440}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:62%;overflow-y:auto;background:#101c58f5;border-radius:24px 24px 0 0;padding:16px 16px 24px;text-align:center;box-shadow:0 -10px 40px #0008;touch-action:pan-y;overscroll-behavior:contain}
 #sheet header{display:flex;align-items:center;justify-content:space-between;text-align:left}#sheet h2{font-size:28px}
 #sheet #sClose{width:46px;min-height:46px;padding:0;display:grid;place-items:center;border-radius:14px;background:#ffffff1c;box-shadow:none}#sClose svg{width:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
 .purse{margin:0 0 10px;text-align:left;color:var(--gold)}.purse b{font:400 22px "Lilita One",sans-serif}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tabs button,.cards button{box-shadow:none;border-radius:14px;padding:8px;font-size:18px;min-height:46px;background:#ffffff14}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.tabs button,.cards button{box-shadow:none;border-radius:14px;padding:8px;font-size:18px;min-height:46px;background:#ffffff14}
 .tabs [aria-pressed=true]{background:#f6faff;color:#101c58}
 .cards{display:flex;gap:10px;overflow-x:auto;padding:12px 3px;touch-action:pan-x}.cards button{flex:0 0 108px;font-size:16px;line-height:1.15;padding:12px 6px}.cards i{display:block;width:38px;height:38px;border-radius:50%;margin:0 auto 8px;box-shadow:inset -5px -6px 0 #0003,inset 5px 6px 0 #fff4}.cards [aria-pressed=true]{outline:3px solid var(--gold);background:#ffffff2b}
 #bBuy{width:100%;max-width:420px;font-size:22px;min-height:54px;padding:10px}
@@ -67,7 +67,7 @@ small{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;opacity:.85}
 .go{animation:go 1.9s ease-out}.up{animation:up .75s ease-out}
 @keyframes go{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.1)}22%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-20px)}}
 @keyframes up{0%{opacity:1;transform:scale(.7)}20%{transform:scale(1.15)}100%{opacity:0;transform:translateY(-60px)}}
-@media(max-height:480px){#boss{top:12px}h1{font-size:34px}h1 br{display:none}#menu{padding-block:10px}#menu .row.two{margin-top:4px}.row{margin-top:8px}#how{display:none}#over{gap:6px}#final{font-size:52px}h2{font-size:26px}}
+@media(max-height:480px){#bXmas{display:inline-block;margin:0 0 0 12px;padding:6px 20px;font-size:20px}#boss{top:12px}h1{font-size:34px}h1 br{display:none}#menu{padding-block:10px}#menu .row.two{margin-top:4px}.row{margin-top:8px}#how{display:none}#over{gap:6px}#final{font-size:52px}h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.go,.up{animation-timing-function:step-end}}
 </style>
 </head>
@@ -80,7 +80,7 @@ small{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;opacity:.85}
 <button id="bPause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
 </div>
 <section class="screen" id="menu"><div><h1>Nissens <br>pakkekaos</h1></div>
-<div><p id="how">Sveip til siden for å bytte fil.<br>Opp for å hoppe, ned for å dukke.</p><button id="bStart" disabled>Laster …</button><div class="row"><button id="bShop">Verksted</button><button id="bTask">Oppdrag</button><button id="bFriend">Vennekode<small>Sjekk segl</small></button></div><div class="row two"><button id="bName0">Velg navn</button><button class="q">Grafikk: Pen</button></div><p id="best"></p></div></section>
+<div><p id="how">Sveip til siden for å bytte fil.<br>Opp for å hoppe, ned for å dukke.</p><button id="bStart" disabled>Laster …</button><button id="bXmas" hidden></button><div class="row"><button id="bShop">Verksted</button><button id="bTask">Oppdrag</button><button id="bFriend">Vennekode<small>Sjekk segl</small></button></div><div class="row two"><button id="bName0">Velg navn</button><button class="q">Grafikk: Pen</button></div><p id="best"></p></div></section>
 <section class="screen" id="over" hidden><h2 id="msg"></h2><div><div id="rec">Ny rekord!</div><output id="final">0</output></div><div id="stats"></div><p id="chal" hidden></p><p id="earn"></p><button id="bAgain">Prøv igjen</button><div class="row"><button id="bShare">Utfordre en venn</button><button id="bShop2">Verksted</button><button id="bMenu">Meny</button></div><p id="best2"></p></section>
 <section id="sheet" class="pan" hidden><header><h2 id="sTitle"></h2><button id="sClose" aria-label="Lukk"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="sBody"></div></section>
 <section class="screen" id="pause" hidden><h2>Grøtpause</h2><button id="bResume">Fortsett</button><button class="q">Grafikk: Pen</button></section>
@@ -278,6 +278,7 @@ const F={
     b.m(.1);for(let i=0;i<9;i++){const x=-4+i;b.a(cone(.32,rnd(1.2,2.2),7),'#e8f4ff',[x,5.9-x*x*.13,.9],[PI,0,0])}
     for(const q of[-1,1]){b.m(.3).a(sph(1.05,16),'#ffb020',[q*2.7,9.3,1.3],[0,0,0],[1.1,q>0?1:.75,.6]);b.g(sph(.9,14),'#ffa010',[q*2.7,9.3,1.5],[0,0,0],[1.05,q>0?.95:.7,.55]);b.a(sph(.36,10),'#0a0503',[q*2.5,9.2,2.05]);b.halo(q*2.7,9.3,2.4,'#ff9a20',7);b.m(.8).a(rbox(2.9,.7,1,.2),'#26264a',[q*2.8,10.5,1.6],[0,0,q*.32])}
     b.pool(0,3,7,'#7a40ff')}),
+  grot:new Prefab(b=>{b.m(.35).a(lathe([[0,-.3],[.26,-.3],[.3,-.24],[.52,.02],[.58,.2],[.53,.21],[.46,.05],[0,0]],26),'#c8202c');for(let i=0;i<10;i++){const a=i*.628;b.a(sph(.045,7),'#fff',[cos(a)*.53,.06,sin(a)*.53])}b.m(.6).a(sph(.52,20),'#fff6e2',[0,.12,0],[0,0,0],[1,.32,1]);b.m(.2).a(sph(.15,12),'#ffd23a',[0,.27,0],[0,0,0],[1.2,.35,1]);for(let i=0;i<9;i++)b.m(.9).a(sph(.03,5),'#8a4a1c',[cos(i*2.4)*.3,.25-.03*(i%2),sin(i*2.4)*.3]);b.m(.4).a(sph(.13,12),'#f7e3c0',[.2,.36,-.12],[.3,0,.6],[.7,1.3,.5]);b.halo(0,.2,0,'#ffc850',5);b.pool(0,0,1.8,'#ffb040')},0),
   /* pickups */
   ammo:new Prefab(b=>{b.g(sph(.4,14),'#7fd4ff');for(let i=0;i<6;i++)b.g(sph(.15,8),'#d8f4ff',[cos(i*2.2)*.3,sin(i*3)*.22,sin(i*2.2)*.27]);b.g(tor(.72,.07),'#20b8ff',[0,0,0],[PI/2,0,0]);b.g(tor(.72,.05),'#20b8ff',[0,0,0],[.5,.8,0]);b.halo(0,0,0,'#20a8ff',6)},0),
   cookie:new Prefab(b=>{const c='#b8661f',D=(r,x,y)=>b.a(sph(r,10),c,[x,y,0],[0,0,0],[1,1,.45]);b.m(.55);D(.26,0,.33);D(.29,0,-.05);for(const k of[-1,1]){b.a(sph(.13,7),c,[k*.3,.08,0],[0,0,k*-.35],[1.5,.9,.7]);b.a(sph(.14,7),c,[k*.15,-.36,0],[0,0,k*.25],[.95,1.5,.7]);for(const z of[-1,1]){b.m(.3);b.a(sph(.036,4),'#fff',[k*.09,.39,z*.11]);b.a(box(.16,.05,.04),'#fff',[k*.37,.11,z*.085],[0,0,k*-1.2]);b.a(box(.17,.05,.04),'#fff',[k*.17,-.46,z*.08],[0,0,k*.2]);b.m(.55)}}b.m(.15);for(const z of[-1,1]){b.a(sph(.05,5),RED,[0,.06,z*.13]);b.a(sph(.05,5),'#3fc46a',[0,-.1,z*.135]);b.a(box(.2,.035,.03),'#fff',[0,.25,z*.115])}},0),
@@ -437,7 +438,7 @@ $('best').textContent=best$();
 const toast=(t)=>{const e=$('toast');e.textContent=t;e.className='';void e.offsetWidth;e.className='go'},pop=t=>{const e=$('pop');e.textContent=t;e.className='';void e.offsetWidth;e.className='up'};
 const mult=()=>min(5,1+floor(streak/12));
 
-function reset(){leaveCave();bossAt=1800;bossN=0;fading=false;fade('#05030f',0);while(live.length)kill(0);cookies.length=0;for(const p of parts)p.l=min(p.l,.01);dist=0;score=0;lane=0;px=py=vy=duck=buf=streak=gifts=got=inv=mag=shake=crashT=0;pw=null;safe=0;nextRow=46;firstRow=0;nextPw=rnd(170,230);nextSide=-12;slot=0;biome=0;slow=1;chase=0;gap=1;round=0;nextGrim=430;caught=false;hush=0;gz=16;rows.length=trail.length=0;G.visible=sackLegs.visible=false;nisse.visible=true;gate.visible=false;gateD=-99;shown=multShown=-1;mood(BIOMES[0],1);
+function reset(){leaveCave();xReset();bossAt=1800;bossN=0;fading=false;fade('#05030f',0);while(live.length)kill(0);cookies.length=0;for(const p of parts)p.l=min(p.l,.01);dist=0;score=0;lane=0;px=py=vy=duck=buf=streak=gifts=got=inv=mag=shake=crashT=0;pw=null;safe=0;nextRow=46;firstRow=0;nextPw=rnd(170,230);nextSide=-12;slot=0;biome=0;slow=1;chase=0;gap=1;round=0;nextGrim=430;caught=false;hush=0;gz=16;rows.length=trail.length=0;G.visible=sackLegs.visible=false;nisse.visible=true;gate.visible=false;gateD=-99;shown=multShown=-1;mood(BIOMES[0],1);
   body.rotation.set(0,0,0);body.position.set(0,0,0);nisse.rotation.set(0,0,0);nisse.position.set(0,0,0);deer.visible=false;scenery()}
 function scenery(){if(boss)return;while(nextSide<min(dist+120,bossAt-9)){const d=nextSide,b=BIOMES[bi(d)];
     for(const k of[-1,1]){const n=pick(b.big),wood=/wood|troll/.test(n);spawn(n,d+rnd(-.8,.8),k*(n=='church'?13:wood?rnd(8,9.5):rnd(9,10.5)),0,{ry:-k*PI/2+rnd(-.12,.12)});if((slot+(k>0))%2==0)spawn(b.edge,d+4,k*4.75,0,{ry:b.edge=='cane'&&k>0?PI:0})}
@@ -472,10 +473,10 @@ const end=e=>{if(e.pointerId===sid){if(!swiped&&e.type=='pointerup')act('u');sid
 document.addEventListener('touchmove',e=>{if(!e.target.closest?.('.pan'))e.preventDefault()},{passive:false});
 const KEY={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',Space:'u',ArrowDown:'d',KeyS:'d'};
 addEventListener('keydown',e=>{if(e.code=='KeyP'||e.code=='Escape'){state=='run'?pause():state=='pause'&&resume();return}if(KEY[e.code]&&state=='run'){e.preventDefault();if(!e.repeat)act(KEY[e.code])}else if((e.code=='Space'||e.code=='Enter')&&!/BUTTON|INPUT/.test(e.target.tagName)&&!sheet&&(state=='menu'||state=='over')){e.preventDefault();state=='menu'?$('bStart').click():start()}});
-function start(){if(state=='run'||state=='crash')return;audio();const again=state=='over';newDay();reset();setCourse(chal?chal.s:1+floor(Math.random()*262142));led=false;runName=name;$('goal').textContent=chal?(chal.n?nice(chal.n):'Mål')+': '+no(chal.p):'';state='run';speed=again?12:5;turn=again?0:PI;$('menu').hidden=$('over').hidden=true;$('hud').hidden=$('bPause').hidden=false;$('mult').textContent='';toast(chal?'Slå '+(chal.n?nice(chal.n):no(chal.p))+'!':again?'Ny runde!':'Kjør på!');document.activeElement?.blur()}
+function start(){if(state=='run'||state=='crash')return;audio();const again=state=='over';newDay();reset();setCourse(chal?chal.s:xgo?XC:1+floor(Math.random()*240000));led=false;runName=name;$('goal').textContent=chal?(chal.n?nice(chal.n):'Mål')+': '+no(chal.p):'';state='run';speed=again?12:5;turn=again?0:PI;$('menu').hidden=$('over').hidden=true;$('hud').hidden=$('bPause').hidden=false;$('mult').textContent='';toast(xmas&&!chal?'Finn mandelen i grøten!':chal?'Slå '+(chal.n?nice(chal.n):no(chal.p))+'!':again?'Ny runde!':'Kjør på!');document.activeElement?.blur()}
 function pause(){if(state!='run')return;state='pause';$('pause').hidden=false;$('bPause').hidden=true}
 function resume(){state='run';$('pause').hidden=true;$('bPause').hidden=false;audio();last=performance.now()}
-$('bStart').onclick=()=>{chal=null;if(!name&&store.get('pk-asked')!='1'){goAfter=true;openSheet('name')}else start()};$('bName0').onclick=()=>{goAfter=false;openSheet('name')};$('bAgain').onclick=start;$('bPause').onclick=pause;$('bResume').onclick=resume;
+const go=()=>{chal=null;if(!name&&store.get('pk-asked')!='1'){goAfter=true;openSheet('name')}else start()};$('bStart').onclick=()=>{xgo=false;go()};$('bXmas').onclick=()=>{xgo=true;go()};setInterval(()=>{if(state=='menu'&&!sheet)paintMenu()},20000);addEventListener('hashchange',()=>{if(state=='menu'&&!sheet)paintMenu()});$('bName0').onclick=()=>{goAfter=false;openSheet('name')};$('bAgain').onclick=start;$('bPause').onclick=pause;$('bResume').onclick=resume;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();AC?.suspend()}else if(AC)AC.resume()});
 
 /* ---------- Gretne-Grim, the grump who wants Christmas cancelled ---------- */
@@ -507,16 +508,17 @@ function grimStep(dt,run){
   if(boss&&!caught){bossStep(dt,run);return}
   if(caught)G.scale.setScalar(damp(G.scale.x,1.15,7,dt));
   while(rows.length&&rows[0]<dist-12)rows.shift();
-  if(run&&!chase&&hush<=0&&dist>nextGrim&&dist<bossAt-260&&!pw)grimStart();
+  if(friend&&run)friendStep(dt);
+  if(run&&!chase&&!friend&&hush<=0&&dist>nextGrim&&dist<bossAt-260&&!pw)grimStart();
   trail.push([time,px]);while(trail.length>2&&trail[1][0]<time-.42)trail.shift();
   if(chase&&run){cT+=dt;if(cT>3.4)gTurn=damp(gTurn,0,6,dt);else gTurn=PI+sin(cT*3)*.25;
     if(cT>4&&pw!='bell'){gap-=dt*.018;gThrow-=dt;if(gThrow<=0)gThrow=grimThrow()?rnd(2.3,3)-min(.8,round*.18):.12}
     if(pw=='glogg'){burst(60,gx,1.2,gz,['#fff','#dfe9fb',...FUR],10,.3,10,1.3);gA=0;grimEnd(500,'Grim i snøfonna!')}
     else if(gap<=0)grimCatch();else if((gap>1.15&&cT>12)||cT>23)grimEnd(300,'Du ristet av deg Grim!')}
   if(!G.visible)return;
-  let tz=chase?lerp(2.1,4.9,clamp(gap,0,1)):18,k=2.2;
+  let tz=chase?lerp(2.1,4.9,clamp(gap,0,1)):friend?3.9:18,k=2.2;
   if(caught){if(crashT<.55){tz=.9;k=9;gx=damp(gx,px,10,dt)}else{tz=crashT<1.9?1.6:-40;k=crashT<1.9?4:1.1;if(nisse.visible){nisse.visible=false;sackLegs.visible=true;burst(26,px,1.2,.4,['#fff',RED,'#ffd36b'],6,.2,6)}gTurn=damp(gTurn,crashT<2?PI-.25:0,9,dt)}}
-  else if(state=='crash'||state=='over')tz=chase?4:18;
+  else if(state=='crash'||state=='over')tz=chase||friend?4:18;
   gz=damp(gz,tz,k,dt);if(!caught)gx=damp(gx,trail[0][1]+(trail[0][1]>1?-1.35:1.35),4,dt);
   if(!chase&&!caught&&gz>14)G.visible=false;
   const mv=run?1:caught?.8:.15;G.position.set(gx,abs(sin(time*9))*.07*mv,gz);G.rotation.set(0,0,sin(time*11)*.03*mv);
@@ -554,17 +556,20 @@ const HAT={rod:()=>RED,gronn:()=>'#1f8a48',bla:()=>'#2a5cc8',stripe:i=>i%2?'#fff
  floss:b=>{b.m(.3).a(lathe([[0,.52],[.31,.52],[.34,.48],[.3,.05],[.52,.03],[.55,-.01],[.5,-.04],[0,-.04]],26),'#171a2e',[0,.02,0]).m(.35).a(cyl(.31,.305,.12,26),RED,[0,.12,0]).m();for(const k of[-1,1])b.a(sph(.11,9),'#1f8a48',[.1+k*.09,.14,-.3],[0,0,k*.5],[1.3,.55,.4]);b.m(.3).a(sph(.045,8),RED,[.1,.14,-.35])},
  tre:b=>{for(let i=0;i<3;i++){b.m(.75).a(bough(.5-i*.13,.42),'#1f7a4a',[0,.18+i*.24,0],[0,i*.4,0]).m(.9).a(bough(.38-i*.11,.26),SNOW,[0,.28+i*.24,0],[0,i*.4+.17,0]);for(let k=0;k<5;k++){const a=k*1.257+i;b.g(sph(.035,6),BULB[(k+i)%5],[cos(a)*(.45-i*.12),.04+i*.24,sin(a)*(.45-i*.12)])}}b.g(new THREE.OctahedronGeometry(.13),'#fff0a0',[0,1,0],[0,0,0],[1,1.3,.5]);b.halo(0,1,0,'#ffd060',1.4)},
  krone:b=>{b.m(.22,.65).a(new THREE.CylinderGeometry(.36,.33,.2,28,1,false),GOLD,[0,.08,0]);for(let i=0;i<8;i++){const a=i*PI/4;b.a(cone(.1,.26,6),GOLD,[cos(a)*.31,.28,sin(a)*.31]).a(sph(.045,8),GOLD,[cos(a)*.31,.43,sin(a)*.31]);b.m(.1,.2).a(sph(.045,8),BULB[i%5],[cos(a)*.35,.09,sin(a)*.35]).m(.22,.65)}b.m(.9).a(sph(.3,14),'#b01030',[0,.14,0],[0,0,0],[1,.7,1]);fluff(b,-.02,.32,0,.075,16)}};
+const PIG=b=>{const p='#ff9ab8',x=.02,y=.3,z=1.12;b.m(.45).a(rbox(.62,.07,.62,.03),'#c9803a',[x,.12,z]);b.a(sph(.27,18),p,[x,y+.1,z],[0,0,0],[.95,.9,1.15]).a(sph(.2,16),p,[x,y+.36,z+.2]).a(cyl(.085,.095,.09,14),'#ff7fa4',[x,y+.33,z+.41],[PI/2,0,0]);for(const k of[-1,1]){b.a(sph(.02,6),'#a03058',[x+k*.035,y+.34,z+.458]);b.m(.1).a(sph(.03,8),'#1a0a10',[x+k*.085,y+.42,z+.37]).m(.45);b.a(cone(.075,.15,8),'#ff7fa4',[x+k*.12,y+.55,z+.18],[.35,0,-k*.35]);for(const q of[-1,1])b.a(cyl(.065,.06,.16,9),p,[x+k*.15,.2,z+q*.17])}b.m(.3).a(sph(.24,16),'#4a2412',[x,y+.02,z],[0,0,0],[1.02,.6,1.22]);b.m(.4).a(tor(.17,.04),RED,[x,y+.24,z+.13],[1.1,0,0]);for(const k of[-1,1])b.a(sph(.07,8),RED,[x+k*.09,y+.2,z+.33],[0,0,k*.5],[1.3,.8,.5])};
 function dress(e){
   for(const k in slots)wear(slots[k],'fig',e.figur,e.figur=='nisse'?0:/^leg/.test(k)?FIG[e.figur].leg():/^arm/.test(k)?FIG[e.figur].arm(k=='armL'?-1:1):FIG[e.figur][k]);
   wear(sled,'sled',e.spark,e.spark=='tre'?0:b=>{sledF(...SLED[e.spark])(b);b.m();sledX[e.spark]?.(b)});
+  wear(sled,'folge',e.folge,e.folge=='gris'?PIG:0);
   const h=e.lue,soft=!/floss|tre|krone/.test(h);hat.forEach((o,i)=>{if(soft)wear(o,'lue',h,hatSeg(i,HAT[h](i)));else if(!i)wear(o,'lue',h,HAT[h])});hat[1].visible=soft}
 const SHOP={figur:['Figur',[['nisse','Nissen',0,'#cf1226'],['nissemor','Nissemor',400,'#e9e6f2'],['pingvin','Pingvinen',800,'#182046'],['rudolf','Rudolf',1500,'#8e5830']]],
  spark:['Spark',[['tre','Tresparken',0,'#c9803a'],['godteri','Godterisparken',300,'#ff7ab4'],['is','Issparken',600,'#8fd8ff'],['rakett','Rakettsparken',1100,'#d8182a'],['gull','Gullsparken',2000,'#ffc23a']]],
- lue:['Lue',[['rod','Rød nisselue',0,'#cf1226'],['gronn','Grønn nisselue',100,'#1f8a48'],['bla','Blå nisselue',100,'#2a5cc8'],['stripe','Stripete lue',250,'#ff9aa4'],['floss','Flosshatt',450,'#171a2e'],['tre','Juletrelue',700,'#1f7a4a'],['krone','Kongekrone',1200,'#ffc84a'],['grim','Grims lue',-1,'#d8641c']]]};
+ lue:['Lue',[['rod','Rød nisselue',0,'#cf1226'],['gronn','Grønn nisselue',100,'#1f8a48'],['bla','Blå nisselue',100,'#2a5cc8'],['stripe','Stripete lue',250,'#ff9aa4'],['floss','Flosshatt',450,'#171a2e'],['tre','Juletrelue',700,'#1f7a4a'],['krone','Kongekrone',1200,'#ffc84a'],['grim','Grims lue',-1,'#d8641c']]],
+ folge:['Følge',[['ingen','Ingen',0,'#5a6aa8'],['gris','Marsipangris',-1,'#ff9ab8']]]};
 const load=(k,d)=>{try{return JSON.parse(store.get(k))??d}catch{return d}};
 let coins=max(0,floor(+store.get('pk-coins')||0));const own=new Set([].concat(load('pk-own',[])));
 const has=(c,id)=>own.has(c+':'+id)||SHOP[c][1].some(i=>i[0]==id&&!i[2]);
-const eq={figur:'nisse',spark:'tre',lue:'rod'};{const s=load('pk-eq',{});for(const c in eq)if(has(c,s[c]))eq[c]=s[c]}
+const eq={figur:'nisse',spark:'tre',lue:'rod',folge:'ingen'};{const s=load('pk-eq',{});for(const c in eq)if(has(c,s[c]))eq[c]=s[c]}
 const setCoins=n=>{coins=n;store.set('pk-coins',n)};
 dress(eq);
 
@@ -587,11 +592,11 @@ const decode=t=>{const c=t.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').
 let chal=null,course=1,cs=1,led=false;const grimD=[];
 /* The course depends only on its number, never on how fast you happen to go. */
 const vAt=d=>14+20*(1-exp(-d/2600)),wideAt=d=>grimD.some(g=>d>g-30&&d<g+24*vAt(g));
-function setCourse(n){course=n;seed=n*7919+13;for(let i=0;i<5;i++)random();nextPw=rnd(170,230);grimD.length=0;for(let c=0;c<20;c++)grimD.push(c*1800+430+floor(c?rnd(0,60):0),c*1800+floor(rnd(1000,1080)));nextGrim=grimD[0];cs=seed;seed=0}
-const nextRowOf=()=>{seed=cs;row();cs=seed;seed=0};
+function setCourse(n){course=n;seed=n*7919+13;for(let i=0;i<5;i++)random();nextPw=rnd(170,230);grimD.length=0;for(let c=0;c<20;c++)grimD.push(c*1800+430+floor(c?rnd(0,60):0),c*1800+floor(rnd(1000,1080)));nextGrim=grimD[0];cs=seed;seed=0;for(let c=20;c<150;c++)grimD.push(c*1800+430,c*1800+1040);xmas=n==XC;alGot=false;alAt=Math.random()*550+250}
+const nextRowOf=()=>{seed=cs;row();cs=seed;seed=0;almondRow()};
 
 /* ---------- the Christmas seal: one signed code holds name, score, metres, course and time ---------- */
-const LET=' ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ-',T0=Date.UTC(2026,11,1)/6e4,SV=1;
+const LET=' ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ-',T0=Date.UTC(2026,11,1)/6e4;
 const clean=s=>[...String(s).toUpperCase()].map(c=>LET.includes(c)?c:c.normalize('NFD')[0]).filter(c=>LET.includes(c)).join('').replace(/ +/g,' ').trim().slice(0,10).trim();
 const nice=n=>n.toLowerCase().replace(/(^|[ -])./g,x=>x.toUpperCase());
 let name=clean(store.get('pk-name')||''),runName='',runSeal=null,dare=null;
@@ -599,20 +604,20 @@ const h32=(s,h=2166136261)=>{for(const c of s+'rømmegrøt')h=Math.imul(h^c.char
 const veil=(b,k)=>{let x=k*7919+101,o='';for(const c of b){x=x*16807%2147483647;o+=+c^(x>>9&1)}return o};
 const to32=b=>{let o='';for(let i=0;i<b.length;i+=5)o+=A32[parseInt(b.slice(i,i+5),2)];return o},from32=c=>[...c].map(x=>bits(A32.indexOf(x),5)).join('');
 const tidy=t=>t.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
-function sealEnc(d){const b=bits(SV,2)+bits(min(d.p,4194303),22)+bits(min(d.m,16383),14)+bits(d.s,18)+bits(clamp(d.t-T0,0,4194303),22)+[...d.n.padEnd(10)].map(c=>bits(LET.indexOf(c),5)).join(''),k=h32(b)&4095;return to32(bits(k,12)+veil(b,k)).match(/.{4}/g).join('-')}
-function sealDec(t){const c=tidy(t);if(c.length!=28||[...c].some(x=>!A32.includes(x)))return null;const a=from32(c),k=parseInt(a.slice(0,12),2),b=veil(a.slice(12),k);if((h32(b)&4095)!=k)return null;let i=0;const n=l=>parseInt(b.slice(i,i+=l),2);if(n(2)!=SV)return'old';const d={p:n(22),m:n(14),s:n(18),t:n(22)+T0,n:''};for(let j=0;j<10;j++)d.n+=LET[n(5)]??'';d.n=d.n.trim();return d}
+function sealEnc(d){const far=d.v?d.v==2:d.m>=16383,b=bits(far?2:1,2)+bits(min(d.p,4194303),22)+bits(min(far?d.m>>3:d.m,16383),14)+bits(d.s,18)+bits(clamp(d.t-T0,0,4194303),22)+[...d.n.padEnd(10)].map(c=>bits(LET.indexOf(c),5)).join(''),k=h32(b)&4095;return to32(bits(k,12)+veil(b,k)).match(/.{4}/g).join('-')}
+function sealDec(t){const c=tidy(t);if(c.length!=28||[...c].some(x=>!A32.includes(x)))return null;const a=from32(c),k=parseInt(a.slice(0,12),2),b=veil(a.slice(12),k);if((h32(b)&4095)!=k)return null;let i=0;const n=l=>parseInt(b.slice(i,i+=l),2);const v=n(2);if(v<1||v>2)return'old';const d={v,p:n(22),m:n(14)*(v>1?8:1),s:n(18),t:n(22)+T0,n:''};for(let j=0;j<10;j++)d.n+=LET[n(5)]??'';d.n=d.n.trim();return d}
 /* A snow crystal grown from the code: change one digit and it looks different. */
 function crystal(code){let x=h32(code)%2147483646+1;const r=(a,b)=>{x=x*16807%2147483647;return a+(b-a)*x/2147483647};let g='<path d="M0 0V-46"/>';const n=3+floor(r(0,3));
   for(let i=0;i<n;i++){const y=-(9+i*(34/n)+r(0,5)),l=r(6,17)*(1-i*.09),a=r(.55,1.15),X=l*sin(a),Y=l*cos(a);g+=`<path d="M0 ${y.toFixed(1)}L${X.toFixed(1)} ${(y-Y).toFixed(1)}M0 ${y.toFixed(1)}L${(-X).toFixed(1)} ${(y-Y).toFixed(1)}"/>`;if(r(0,1)>.5)for(const k of[-1,1])g+=`<circle cx="${(k*X).toFixed(1)}" cy="${(y-Y).toFixed(1)}" r="2.1"/>`}
   const t=r(0,3)|0,q=r(5,12);g+=t==0?'<circle cy="-46" r="3.2"/>':t==1?'<path d="M0 -51l4 5-4 5-4-5z"/>':'<path d="M-5 -42L0 -48L5 -42"/>';g+=`<path d="M0 ${-q}L${(q*.866).toFixed(1)} ${(-q/2).toFixed(1)}"/>`;if(r(0,1)>.5){const w=q+r(5,9);g+=`<path d="M0 ${-w}L${(w*.866).toFixed(1)} ${(-w/2).toFixed(1)}"/>`}
   return`<svg class="crys" viewBox="-54 -54 108 108" role="img" aria-label="Snøkrystall for dette seglet">${[0,1,2,3,4,5].map(i=>`<g transform="rotate(${i*60})">${g}</g>`).join('')}</svg>`}
 const when=t=>new Date(t*6e4).toLocaleString('no',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-const card=(d,c)=>`<div class="seal">${crystal(c)}<div class="who">${d.n?nice(d.n):'Uten navn'}</div><div class="pts">${no(d.p)}</div><div class="fact">${no(d.m)} meter, bane ${d.s}<br>${when(d.t)}</div><div id="qr"></div><code>${c.replace(/^(.{19})-/,'$1 ')}</code></div>`;
+const card=(d,c)=>`<div class="seal">${crystal(c)}<div class="who">${d.n?nice(d.n):'Uten navn'}</div><div class="pts">${no(d.p)}</div><div class="fact">${d.v==1&&d.m==16383?'over ':''}${no(d.m)} meter, ${d.s==XC?'Julaftensbanen':'bane '+d.s}<br>${when(d.t)}</div><div id="qr"></div><code>${c.replace(/^(.{19})-/,'$1 ')}</code></div>`;
 /* itch.io blocks direct links to the game file, so every version shares the open address. */
 const HOME='https://stianlk85-dev.github.io/pakkekaos/',link=c=>HOME+'#u-'+c.replace(/-/g,'');
 let qrJob;const loadQR=()=>qrJob??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=()=>ok(window.qrcode);s.onerror=()=>{qrJob=null;no()};document.head.append(s)});
 function drawQR(u){if(u)loadQR().then(Q=>{const e=$('qr');if(!e||!Q)return;const q=Q(0,'L');q.addData(u);q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x} ${y}h1v1h-1z`;e.innerHTML=`<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="QR-kode til utfordringen"><path d="${p}"/></svg>`},()=>{})}
-const shareText=()=>{const d=runSeal,c=sealEnc(d),u=link(c),w=d.n?nice(d.n):'Jeg',f=chal?.n?nice(chal.n):'';return(chal?`${w} fikk ${no(d.p)} poeng${f?' mot '+f:''} i Nissens pakkekaos! Klarer du å slå det? 🎅`:`${d.n?w+' utfordrer deg':'Jeg utfordrer deg'} i Nissens pakkekaos! Slå ${no(d.p)} poeng 🎅`)+'\n'+(u||'Vennekode: '+c)};
+const shareText=()=>{const d=runSeal,c=sealEnc(d),u=link(c),w=d.n?nice(d.n):'Jeg',f=chal?.n?nice(chal.n):'',wh=d.s==XC?'på Julaftensbanen i Nissens pakkekaos':'i Nissens pakkekaos';return(chal?`${w} fikk ${no(d.p)} poeng${f?' mot '+f:''} ${wh}! Klarer du å slå det? 🎅`:`${d.n?w+' utfordrer deg':'Jeg utfordrer deg'} ${wh}! Slå ${no(d.p)} poeng 🎅`)+'\n'+(u||'Vennekode: '+c)};
 const canShare=()=>!!navigator.share&&(self===top||!!document.featurePolicy?.allowsFeature?.('web-share'));
 /* Copy at once inside the tap: in-app browsers often leave the newer clipboard call hanging. */
 function copyText(){const m=$('cMsg'),t=$('mine'),v=t.value;let done=false;const ok=()=>{done=true;t.blur();m.className='good';m.textContent='Kopiert! Lim det inn i chatten.'},manual=()=>{if(done||!m.isConnected)return;t.focus();t.select();m.className='';m.textContent='Fikk ikke kopiert. Hold inne på teksten under og velg Kopier.';t.scrollIntoView({block:'nearest'})};
@@ -632,12 +637,12 @@ addEventListener('hashchange',fromLink);
 
 /* ---------- sheets: workshop, tasks and codes ---------- */
 let sheet=null,tab='figur',view={...eq};const no=n=>n.toLocaleString('no');
-const paintMenu=()=>{newDay();$('bShop').innerHTML='Verksted<small>'+no(coins)+' kaker</small>';$('bTask').innerHTML='Oppdrag<small>'+doneN()+' av 3 klare</small>';$('bName0').textContent=name?'Navn: '+nice(name):'Velg navn'};
+const paintMenu=()=>{newDay();const X=$('bXmas'),q=isXmas();X.hidden=!q;if(q)X.innerHTML='Julaftensbanen<small>'+(xBest()?'Din beste: '+no(xBest()):'Samme bane for alle, bare i dag')+'</small>';$('bShop').innerHTML='Verksted<small>'+no(coins)+' kaker</small>';$('bTask').innerHTML='Oppdrag<small>'+doneN()+' av 3 klare</small>';$('bName0').textContent=name?'Navn: '+nice(name):'Velg navn'};
 function openSheet(n){sheet=n;$('sheet').hidden=false;$('menu').hidden=true;$('sheet').dataset.k=n;view={...eq};paintSheet()}
 function closeSheet(){sheet=null;$('sheet').hidden=true;$('menu').hidden=state!='menu';dress(eq);paintMenu()}
 function paintSheet(){const T=$('sTitle'),B=$('sBody');
   if(sheet=='shop'){const it=SHOP[tab][1].find(i=>i[0]==view[tab]),h=has(tab,it[0]);T.textContent='Nissens verksted';
-    B.innerHTML=`<p class="purse"><b>${no(coins)}</b> pepperkaker</p><div class="tabs">${Object.keys(SHOP).map(k=>`<button data-tab="${k}" aria-pressed="${k==tab}">${SHOP[k][0]}</button>`).join('')}</div><div class="cards">${SHOP[tab][1].map(([id,n,p,c])=>`<button data-it="${id}" aria-pressed="${id==view[tab]}"><i style="background:${c}"></i>${n}<small>${eq[tab]==id?'I bruk':has(tab,id)?'Din':p<0?'Premie':no(p)}</small></button>`).join('')}</div><button id="bBuy" ${h&&eq[tab]==it[0]||!h&&(coins<it[2]||it[2]<0)?'disabled':''}>${h?eq[tab]==it[0]?'I bruk':'Bruk':it[2]<0?'Slå Grim i fjellhulen':coins<it[2]?'Mangler '+no(it[2]-coins):'Kjøp for '+no(it[2])}</button>`;dress(view);const q=B.querySelector('.cards'),a=q.querySelector('[aria-pressed=true]');q.scrollLeft=a.offsetLeft-q.offsetLeft-q.clientWidth/2+a.offsetWidth/2}
+    B.innerHTML=`<p class="purse"><b>${no(coins)}</b> pepperkaker</p><div class="tabs">${Object.keys(SHOP).filter(k=>k!='folge'||own.has('folge:gris')||isXmas()).map(k=>`<button data-tab="${k}" aria-pressed="${k==tab}">${SHOP[k][0]}</button>`).join('')}</div><div class="cards">${SHOP[tab][1].map(([id,n,p,c])=>`<button data-it="${id}" aria-pressed="${id==view[tab]}"><i style="background:${c}"></i>${n}<small>${eq[tab]==id?'I bruk':has(tab,id)?'Din':p<0?'Premie':no(p)}</small></button>`).join('')}</div><button id="bBuy" ${h&&eq[tab]==it[0]||!h&&(coins<it[2]||it[2]<0)?'disabled':''}>${h?eq[tab]==it[0]?'I bruk':'Bruk':it[2]<0?it[0]=='gris'?'Finn mandelen i grøten':'Slå Grim i fjellhulen':coins<it[2]?'Mangler '+no(it[2]-coins):'Kjøp for '+no(it[2])}</button>`;dress(view);const q=B.querySelector('.cards'),a=q.querySelector('[aria-pressed=true]');q.scrollLeft=a.offsetLeft-q.offsetLeft-q.clientWidth/2+a.offsetWidth/2}
   else if(sheet=='task'){newDay();T.textContent='Dagens oppdrag';B.innerHTML=[0,1,2].map(i=>{const t=taskOf(i),p=day.p[i],k=p>=t[1];return`<div class="task${k?' ok':''}"><b>${t[2]}</b><span>${k?'Klart!':no(p)+' / '+no(t[1])}</span><i style="--w:${p/t[1]*100}%"></i><small>${t[3]} pepperkaker</small></div>`}).join('')+`<p>${day.b?'Alle tre er klare. Nye oppdrag i morgen.':'Klarer du alle tre, får du 100 ekstra.'}</p>`}
   else if(sheet=='code'){T.textContent='Vennekode';B.innerHTML=`<p>Lim inn lenken eller koden du har fått. Her kan du også sjekke om et segl er ekte.</p><input id="code" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Lenke eller kode" aria-label="Vennekode"><p id="cMsg" role="status"></p><button id="bCode">Sjekk koden</button>`}
   else paintSeal(T,B)}
@@ -647,7 +652,7 @@ $('sBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(b.id=='bCode')tryCode();else sealClick(b.id)});
 $('sBody').addEventListener('keydown',e=>{if(e.key!='Enter')return;if(e.target.id=='code')tryCode();if(e.target.id=='nm')sealClick($('bName')?'bName':'bTake')});
 $('bShop').onclick=()=>openSheet('shop');$('bTask').onclick=()=>openSheet('task');$('bFriend').onclick=()=>openSheet('code');$('sClose').onclick=()=>closeSheet();
-function toMenu(){chal=null;reset();state='menu';speed=0;turn=PI;$('over').hidden=true;$('menu').hidden=false;$('hud').hidden=true;paintMenu()}
+function toMenu(){chal=null;xgo=false;reset();state='menu';speed=0;turn=PI;$('over').hidden=true;$('menu').hidden=false;$('hud').hidden=true;paintMenu()}
 $('bMenu').onclick=toMenu;$('bShop2').onclick=()=>{toMenu();openSheet('shop')};$('bShare').onclick=()=>openSheet('share');
 
 /* ---------- the finale: Grim's mountain cave ---------- */
@@ -669,8 +674,8 @@ const dm=()=>boss?bossAt:dist;
 function fade(c,on){const f=$('fade');f.style.background=c;f.style.opacity=on?1:0}
 function setCave(on){caveOn=on;cave.visible=on;ground.visible=sky.visible=flakeM.visible=!on;for(const h of hills)h.visible=!on;mist.visible=fine&&!on;scene.fog.near=on?22:26;scene.fog.far=on?92:125;hemi.intensity=on?.95:.62;moon.intensity=on?1.5:1.55;moon.position.set(on?5:10,on?13:17,on?14:4);$('hud').classList.toggle('boss',on);$('boss').hidden=!on}
 function leaveCave(){setCave(false);boss=null;for(const s of shots)s.m.visible=false;shots.length=0;G.scale.setScalar(1);G.visible=false;sack.visible=true;gz=16}
-function enterCave(){while(live.length)kill(0);cookies.length=0;chase=0;pw=null;mag=0;py=vy=0;gate.visible=false;setCave(true);mood(CAVE,1);
-  boss={hp:6+min(4,bossN*2),max:6+min(4,bossN*2),life:3,t:0,mode:'intro',next:3.4,n:0,seed:course*613+bossN*97+5,hurt:0,x:0,ammo:0,q:[],hint:0};inv=1;G.visible=true;G.scale.setScalar(3.1);sack.visible=false;sackLegs.visible=false;gz=-34;gx=0;gTurn=PI;toast('Grims fjellhule');play('laugh')}
+function enterCave(){const again=xmas&&friend;xReset();while(live.length)kill(0);cookies.length=0;chase=0;pw=null;mag=0;py=vy=0;gate.visible=false;setCave(true);mood(CAVE,1);
+  boss={hp:6+min(4,bossN*2),max:6+min(4,bossN*2),life:3,t:0,mode:'intro',next:3.4,n:0,seed:course*613+bossN*97+5,hurt:0,x:0,ammo:0,q:[],hint:0};inv=1;G.visible=true;G.scale.setScalar(3.1);sack.visible=false;sackLegs.visible=false;gz=-34;gx=0;gTurn=PI;toast(again?'Grim vil ha flere gaver!':'Grims fjellhule');play('laugh')}
 const bRnd=()=>{boss.seed=(boss.seed*16807+11)%2147483647;return boss.seed/2147483647},bAt=()=>dist+32;
 function put3(n,kind,lanes,o={}){for(const l of lanes)spawn(n,bAt(),l*LX,o.y??0,{kind,h:.75,born:time,...o})}
 const bBall=l=>{const o=balls.find(b=>!b.visible);if(!o)return;const d=dist+speed*1.4;spawn('mark',d,l*LX,0,{kind:'mark',ball:o,z0:dist-d,fx:G.position.x-2,fz:-33,fy:7.4});o.visible=true;boss.arm=1;play('lane')};
@@ -689,17 +694,35 @@ function bossHit(){const b=boss;if(b.mode!='fight')return;b.hp--;b.hurt=1;score+
     if(!own.has('lue:grim')){own.add('lue:grim');store.set('pk-own',JSON.stringify([...own]));b.prize=1}}
   else{pop(pick(['Midt i nesa!','Blink!','Rett i trynet!']));if(b.hp==floor(b.max/2)){toast('Grim er rasende!');play('laugh')}}}
 function bossExit(){const at=bossAt;while(live.length)kill(0);cookies.length=0;leaveCave();dist=at;bossN++;bossAt+=1800;safe=0;firstRow=0;nextRow=dist+58;seed=course*431+bossN*7717+29;for(let i=0;i<4;i++)random();nextPw=dist+rnd(170,230);cs=seed;seed=0;
-  round=max(0,grimD.findIndex(g=>g>dist));nextGrim=grimD[round];rows.length=0;gateD=-99;nextSide=dist-12;biome=0;mood(BIOMES[0],1);inv=1.5;scenery();toast('Grim fikk en pepperkake. Han smilte nesten.')}
+  round=max(0,grimD.findIndex(g=>g>dist));nextGrim=grimD[round];rows.length=0;gateD=-99;nextSide=dist-12;biome=0;mood(BIOMES[0],1);inv=1.5;scenery();xg.visible=false;if(xmas){friendStart();toast('Grim blir med deg!')}else toast('Grim fikk en pepperkake. Han smilte nesten.')}
 function bossGate(){if(boss||state!='run')return;const z=dist-bossAt;if(z>-13&&!fading){fading=true;fade('#05030f',1)}if(z>=0){enterCave();fading=false;setTimeout(()=>fade('#05030f',0),120)}}
 function bossStep(dt,run){const b=boss;b.t+=dt;cave.position.z=(dist%(CL*2));
   if(b.mode=='intro'){if(b.t>1.7&&!b.hint){b.hint=1;toast('Ta de blå snøballene!')}if(b.t>b.next){b.mode='fight';b.next=0;b.t=0}}
   else if(b.mode=='fight'&&run){b.next-=dt;if(b.next<=0)attack();for(let i=b.q.length-1;i>=0;i--)if(b.t>=b.q[i][0]){const q=b.q.splice(i,1)[0];if(q[1]=='ball')bBall(lane);else spawn('ammo',bAt(),q[2]*LX,1,{kind:'ammo',born:time})}}
-  else if(b.mode=='win'){if(random()<dt*26)burst(5,rnd(-3.5,3.5),rnd(5,8),rnd(-22,-3),[...GC.flat(),'#fff'],3,.34,2,2);if(b.t>1.6&&b.prize){b.prize=0;pop('Du fikk Grims lue!')}if(b.t>4.6&&!fading){fading=true;fade('#eaf2ff',1)}if(b.t>5){fading=false;bossExit();setTimeout(()=>fade('#eaf2ff',0),120);return}}
+  else if(b.mode=='win'){if(xmas&&b.t<.05)b.x=1;if(random()<dt*26)burst(5,rnd(-3.5,3.5),rnd(5,8),rnd(-22,-3),[...GC.flat(),'#fff'],3,.34,2,2);if(b.t>1.6&&b.prize){b.prize=0;pop('Du fikk Grims lue!')}if(b.t>4.6&&!fading){fading=true;fade('#eaf2ff',1)}if(b.t>5){fading=false;bossExit();setTimeout(()=>fade('#eaf2ff',0),120);return}}
   for(let i=shots.length-1;i>=0;i--){const s=shots[i];s.t+=dt/.5;const t=min(1,s.t);s.m.position.set(lerp(s.x,G.position.x,t),lerp(s.y,6,t)+sin(t*PI)*2,lerp(0,gz+2,t));s.m.scale.setScalar(1+t*1.4);if(t>=1){s.m.visible=false;s.m.scale.setScalar(1);shots.splice(i,1);bossHit()}}
-  b.hurt=max(0,b.hurt-dt*1.3);b.arm=max(0,(b.arm||0)-dt*2.2);const rage=b.hp<=b.max/2,w=b.mode=='win'?b.t:0;
+  b.hurt=max(0,b.hurt-dt*1.3);b.arm=max(0,(b.arm||0)-dt*2.2);const rage=b.hp<=b.max/2&&b.mode!='win',w=b.mode=='win'&&!xmas?b.t:0;
   gx=damp(gx,b.mode=='fight'?sin(b.t*(rage?1.1:.7))*2.6:0,3,dt);gz=-34-w*w*5;
   G.position.set(gx+(b.hurt>.4?rnd(-.18,.18):0),w?w*7-w*w*3.2+2:abs(sin(time*5))*.12,gz);G.rotation.set(w*2.6,0,w*5+sin(time*7)*.03);if(w>2.6)G.visible=false;
-  gb.rotation.y=PI+sin(time*1.3)*.12;gb.position.y=abs(sin(time*(rage?9:5)))*.09;gR.rotation.set(-2.6+sin(b.arm*PI)*2.2+sin(time*(rage?13:6))*.18,0,.35);gL.rotation.set(-2.6+sin(b.arm*PI)*1.6-sin(time*(rage?13:6))*.18,0,-.35);gHead.rotation.set(-b.hurt*.7+(rage?sin(time*21)*.05:.03),b.hurt*sin(time*24)*.35,sin(time*3)*.1)}
+  gb.rotation.y=PI+sin(time*1.3)*.12;gb.position.y=abs(sin(time*(rage?9:5)))*.09;gR.rotation.set(-2.6+sin(b.arm*PI)*2.2+sin(time*(rage?13:6))*.18,0,.35);gL.rotation.set(-2.6+sin(b.arm*PI)*1.6-sin(time*(rage?13:6))*.18,0,-.35);if(xmas&&b.mode=='win')xWin(b.t);gHead.rotation.set(-b.hurt*.7+(rage?sin(time*21)*.05:.03),b.hurt*sin(time*24)*.35,sin(time*3)*.1)}
+
+/* ---------- Christmas Eve: one shared course, the almond in the porridge, and Grim comes along ---------- */
+const XC=241226;let xmas=false,xgo=false,friend=0,fT=0,mT=0,alAt=0,alGot=false;
+const isXmas=()=>{const d=new Date;return d.getMonth()==11&&d.getDate()==24||location.hash=='#smugtitt'};
+const xBest=()=>{const x=load('pk-xb',null);return x?.d==today()?x.s:0};
+const gHat=part(gHead,b=>{b.m(.85).a(lathe([[.36,0],[.35,.08],[.24,.36],[.1,.62],[0,.72]],20),RED,[.06,.66,.02],[0,0,-.16]);b.a(tor(.35,.095),'#fff',[.06,.68,.02],[PI/2,-.16,0]);b.a(sph(.13,12),'#fff',[.19,1.4,.02])});gHat.visible=false;
+const xg=F.gift0.make(true);xg.visible=false;scene.add(xg);
+function xReset(){friend=0;gHat.visible=xg.visible=false}
+function almondRow(){if(!xmas||alGot||boss)return;const a=rows[rows.length-1];if(a>alAt&&nextRow-a>9&&nextRow<bossAt-40){alAt=a+rnd(420,640);spawn('grot',(a+nextRow)/2,safe*LX,.75,{kind:'power'})}}
+function almond(){alGot=true;const v=2412;score+=v;toast('Du fant mandelen!');pop('+'+no(v));play('power');play('gift');burst(40,px,1.6,0,['#fff','#ffe0ea','#ff9ab8',GOLD],7,.18,8);
+  if(!own.has('folge:gris')){own.add('folge:gris');store.set('pk-own',JSON.stringify([...own]));eq.folge='gris';store.set('pk-eq',JSON.stringify(eq));dress(eq);setTimeout(()=>{if(state=='run')pop('Marsipangrisen er din!')},1500)}}
+/* Grim's first present ever: it flies over to him in the cave, and he puts on a proper hat. */
+function xWin(w){gz=-34+min(20,w*9);G.scale.setScalar(3.1-min(1.1,w*.5));const t=clamp((w-1.5)/.8,0,1);xg.visible=w>1.5;if(xg.visible){const u=G.position.x,h=t<1?sin(t*PI)*2.4:abs(sin(time*6))*.5;xg.position.set(lerp(px,u,t),lerp(1.6,3.1,t)+h,lerp(0,gz+1.8,t));xg.scale.setScalar(1.25);xg.rotation.y=time*2}
+  if(t>=1&&!gHat.visible){gHat.visible=true;toast('Grims første julegave!');play('gift');burst(50,G.position.x,5,gz+1.5,['#ff7a9a','#ffd36b','#fff',RED],8,.3,8,1.4)}
+  G.position.set(gx,t>=1?abs(sin(time*6))*.9:0,gz);G.rotation.set(0,0,sin(time*6)*.05)}
+function friendStart(){friend=1;fT=0;gHat.visible=true;G.visible=true;gz=9;gx=lane?0:LX;gTurn=PI;chase=0;nextGrim=1e9}
+function friendStep(dt){fT+=dt;const q=fT%13;gTurn=damp(gTurn,q<3.6?PI:0,6,dt);gThrow-=dt;
+  if(gThrow<=0){gThrow=5.5;const at=dist+speed*1.7;for(let i=0;i+1<rows.length;i++){const m=(rows[i]+rows[i+1])/2;if(m>at&&m<at+speed*1.6){spawn('gift'+floor(random()*5),m,lane*LX,.75,{kind:'gift',born:time});gA=1;play('jump');break}}}}
 
 /* ---------- events in the run ---------- */
 const PW={glogg:['Gløggturbo!',5.5,'#ff5a5a'],magnet:['Pakkemagnet!',9,'#5ac0ff'],bell:['Rudolf til unnsetning!',7,'#ff4040']};
@@ -709,7 +732,7 @@ function collect(v,gift){streak++;streakT=3.2;got++;if(chase)gap=min(1.3,gap+(gi
 const LINES={snowman:['Snømannen vant på poeng.','Nissen ble litt for kald i toppen.','Klem med snømann. Uventet.'],xtree:['Pyntet treet. Med ansiktet.','Nissen ble årets julestjerne.','Har du sett nissen? Han er i treet.'],fence:['Gjerdet sto der i fjor også.','Nissen tok en grøtpause.'],logs:['Han skulle jo hogge ved likevel.','Vedstabel 1, nisse 0.'],socks:['Slått ut av en ullsokk.','Sokkene var ikke tørre engang.','Dukk! Sa vi jo.'],goat:['Mæææ. Geita angrer ingenting.','Julebukken krever unnskyldning.','Geita hadde forkjørsrett.']};
 function crash(o){state='crash';crashT=0;shake=calm?0:1;play('crash');if(o.goat)play('goat');try{navigator.vibrate?.(120)}catch{}
   const s=stack.filter(x=>x.visible);if(!caught)burst(40+s.length*8,px,1.2,-.4,[...GC.flat(),'#fff'],9,.32,9,1.6);if(!caught)burst(40,px,.6,0,['#fff','#dfe9fb'],8,.2,6,1.1);for(const x of s)x.visible=false;$('bPause').hidden=true;$('power').hidden=true;look.msg=pick(LINES[o.name]||LINES.fence)}
-function finish(){state='over';const s=floor(score),rec=s>best;runSeal={n:runName,p:s,m:floor(dm()),s:course,t:floor(Date.now()/6e4)};$('bShare').textContent=chal?'Send tilbake':'Utfordre en venn';if(rec){best=s;store.set('pk-best',s)}$('msg').textContent=look.msg;$('final').textContent=s.toLocaleString('no');$('rec').hidden=!rec;$('best2').textContent=rec?'':best$();$('best').textContent=best$();
+function finish(){state='over';const s=floor(score),rec=s>best;const mm=floor(dm());runSeal={n:runName,p:s,m:mm<16383?mm:mm-mm%8,s:course,t:floor(Date.now()/6e4)};$('bShare').textContent=chal?'Send tilbake':'Utfordre en venn';if(xmas&&s>xBest())store.set('pk-xb',JSON.stringify({d:today(),s}));if(rec){best=s;store.set('pk-best',s)}$('msg').textContent=look.msg;$('final').textContent=s.toLocaleString('no');$('rec').hidden=!rec;$('best2').textContent=xmas?'Din beste på Julaftensbanen: '+no(max(s,xBest())):rec?'':best$();$('best').textContent=best$();
   {const e=got-gifts+gifts*5;setCoins(coins+e);saveDay();$('earn').textContent='+'+no(e)+' til verkstedet';const c=$('chal');c.hidden=!chal;if(chal)c.textContent=s>chal.p?'Du slo '+(chal.n?nice(chal.n):'utfordringen')+' med '+no(s-chal.p)+' poeng!':s==chal.p?'Helt likt! Prøv en gang til.':no(chal.p-s)+' poeng unna '+(chal.n?nice(chal.n):'vennen din')+'.'}
   $('stats').innerHTML=[[floor(dm())+' m','kjørt'],[gifts,'pakker'],[got-gifts,'pepperkaker']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');$('hud').hidden=true;$('grim').hidden=true;$('over').hidden=false}
 function smash(o){o.dead=true;play('smash');score+=25*mult();pop('Knus!');ev('knus');burst(26,o.obj.position.x,1,o.obj.position.z,o.name=='snowman'?['#fff','#dfe9fb','#ff7a1a']:o.name=='goat'?['#e8b84a',RED]:['#23804f','#fff',...BULB],9,.28,8);shake=calm?0:max(shake,.35)}
@@ -740,7 +763,7 @@ function update(dt){
   P.position.set(px,py,0);lean=damp(lean,clamp(-vx*.045,-.5,.5),14,dt);
   const dk=duck>0&&py<1?1:0,k=nisse.scale.y=(dkS=damp(dkS,dk?.52:1,18,dt))+sq;nisse.scale.x=nisse.scale.z=1+(1-k)*.35;sqv+=(-sq*260-sqv*15)*dt;sq=clamp(sq+sqv*dt,-.22,.2);
   if(state=='crash'||state=='over'){const t=state=='over'?1.5:crashT;nisse.position.y=max(.35,1.2+7*t-10*t*t);nisse.position.z=-min(t,.95)*3.6;nisse.rotation.x=t<.95?-t*9.5:-PI/2-.1;if(caught){nisse.position.set(0,min(1.2,t*2.4),t*1.2);nisse.rotation.x=t*2}else body.rotation.z=damp(body.rotation.z,.35,6,dt);if(!caught&&t>.9&&t<.95)burst(20,px,.4,-3.4,['#fff'],5,.2,4)}
-  else{body.rotation.set(clamp(-vy*.022,-.3,.3)*(py>0?-1:0),turn+(state=='menu'?.3+sin(time*.6)*.3:lean*.5),lean);if(spinJ&&py>0&&vy>-11.4)body.rotation.y+=smooth((11.4-vy)/22.8)*PI*2;body.position.y=pw=='bell'?sin(time*5)*.12:0}
+  else{mT=damp(mT,state=='menu'&&sheet=='shop'&&tab=='folge'?-2.5:0,6,dt);body.rotation.set(clamp(-vy*.022,-.3,.3)*(py>0?-1:0),turn+mT+(state=='menu'?.3+sin(time*.6)*.3:lean*.5),lean);if(spinJ&&py>0&&vy>-11.4)body.rotation.y+=smooth((11.4-vy)/22.8)*PI*2;body.position.y=pw=='bell'?sin(time*5)*.12:0}
   const pace=time*(run?6+speed*.22:0),kick=run&&py<=0&&!dk&&!pw?max(0,sin(pace)):0;
   legR.rotation.x=kick*-1.1+(py>.1?-.5:0)*-1;legL.rotation.x=py>.1?.35:0;legR.position.y=.7-kick*.05;nisse.position.y=state=='crash'||state=='over'?nisse.position.y:abs(sin(pace*.5))*.05;
   const wave=state=='menu';armL.rotation.set(-.95*-1,0,-.12);armR.rotation.set(wave?0:.95,0,wave?2.55+sin(time*7)*.4:.12);if(state=='crash'||state=='over'){armL.rotation.z=-2.4;armR.rotation.z=2.4}
@@ -760,13 +783,13 @@ function update(dt){
   for(let i=live.length-1;i>=0;i--){const o=live[i],z=dist-o.d;if(o.dead||z>(o.name=='garland'?1:11)){kill(i);continue}
     o.obj.position.z=z;for(const m of o.obj.children){if(m.far){const g=z<lodZ?m.far:m.near;if(m.geometry!==g)m.geometry=g}if(m.kind=='smoke')m.visible=z>-85;else if(m.kind=='pool')m.visible=z>-78;else if(m.kind=='lit'&&o.kind!='deco')m.castShadow=z>-32&&o.kind!='gift'&&o.kind!='power'&&o.kind!='ammo'}if(o.kind=='deco')continue;
     if(o.kind=='mark'){markStep(o,z,mv,run);continue}
-    if(chase&&/block|jump|duck/.test(o.kind)&&z>gz-1.4&&z<gz+1&&abs(o.x-gx)<1.2){o.dead=true;burst(14,o.x,1,z,['#fff',...FUR],7,.24,6);continue}
+    if((chase||friend)&&/block|jump|duck/.test(o.kind)&&z>gz-1.4&&z<gz+1&&abs(o.x-gx)<1.2){o.dead=true;burst(14,o.x,1,z,['#fff',...FUR],7,.24,6);continue}
     if(o.goat){const t=clamp((z+42)/36,0,1);o.x=lerp(o.from,o.to,smooth(t));o.obj.position.x=o.x;o.obj.position.y=abs(sin(z*.55))*(t<1?.28:0);o.obj.rotation.z=sin(z*.55)*.12;if(!o.cry&&z>-34){o.cry=1;play('goat')}if(z<-60)o.cry=0}
     if(o.born!=null){const q=min(1,(time-o.born)/.22);o.obj.scale.setScalar(max(.01,q))}
     if(o.name=='boulder'){o.d-=dt*speed*.22;o.obj.rotation.x+=dt*speed*1.15}
     if(o.kind=='gift'||o.kind=='power'||o.kind=='ammo'){o.obj.rotation.y+=dt*2.4;o.obj.position.y=o.y+sin(time*4+o.d)*.12;
       if(o.kind=='gift'&&mag>0&&z>-18){o.d-=dt*4;o.x=damp(o.x,px,8,dt);o.y=damp(o.y,py+.8,8,dt);o.obj.position.x=o.x}
-      if(run&&abs(z)<1+mv&&abs(o.x-px)<1.15&&abs(o.y-py-.8)<1.5){o.dead=true;if(o.kind=='gift'){collect(50,1);burst(16,o.x,1,0,GC.flat(),5,.16,6)}else if(o.kind=='ammo'){burst(18,o.x,1.2,0,['#fff','#5ac8ff'],5,.15,5);bossThrow()}else power(o.name)}continue}
+      if(run&&abs(z)<1+mv&&abs(o.x-px)<1.15&&abs(o.y-py-.8)<1.5){o.dead=true;if(o.kind=='gift'){collect(50,1);burst(16,o.x,1,0,GC.flat(),5,.16,6)}else if(o.kind=='ammo'){burst(18,o.x,1.2,0,['#fff','#5ac8ff'],5,.15,5);bossThrow()}else if(o.name=='grot')almond();else power(o.name)}continue}
     if(run&&!o.hit&&z>-.75-mv*.5&&z<.75+mv*.5&&abs(o.x-px)<1.12){
       const bad=o.kind=='block'?py<o.h:o.kind=='jump'?py<o.h:!(duck>0&&py<.5)&&py<2.6;
       if(bad){if(pw=='glogg')smash(o);else if(inv<=0&&pw!='bell'){if(boss){bossHurt(o);if(state!='run')break;continue}o.hit=true;crash(o);break}}
@@ -782,7 +805,7 @@ function update(dt){
 
   /* camera */
   const wide=cam.aspect>1,m=state=='menu',rate=m?20:run&&turn>.05?3.2:7;
-  const cx=m?sin(time*.25)*.5+(sheet&&wide?.9:0):px*.62,chz=chase||caught?1:boss?.35:0,cy=(m?1.7:4.5)+chz*1.1+py*(pw=='bell'?.85:.32),cz=m?(wide?5:4.4)+(sheet&&!wide?1.5:0):(wide?7.2:7.6)+(pw=='glogg'?1.1:0)+chz*3.5;
+  const cx=m?sin(time*.25)*.5+(sheet&&wide?.9:0):px*.62,chz=chase||caught||friend?1:boss?.35:0,cy=(m?1.7:4.5)+chz*1.1+py*(pw=='bell'?.85:.32),cz=m?(wide?5:4.4)+(sheet&&!wide?1.5:0):(wide?7.2:7.6)+(pw=='glogg'?1.1:0)+chz*3.5;
   cam.position.x=damp(cam.position.x,cx,rate+2,dt);cam.position.y=damp(cam.position.y,cy,rate,dt);cam.position.z=damp(cam.position.z,cz,rate*.8,dt);
   look.y=damp(look.y??1.5,m?(wide?1.25:1.45)-(wide?0:sheet?1.55:.3):1.5-chz*.3+py*.45+(boss&&!caught?1.1:0),rate,dt);look.z=damp(look.z??0,m?0:-9+chz*2.5,rate,dt);
   cam.lookAt(px*(m?1:.72)+(m&&sheet&&wide?.9:0),look.y,look.z);
@@ -809,7 +832,7 @@ function warmUp(){const all=[G,cave,deer,gate,sackLegs,...balls,...stack],was=al
   for(const o of L)for(const m of o.obj.children)m.visible=true;draw();for(const o of L)for(const m of o.obj.children)if(m.far)m.geometry=m.far;draw();all.forEach((o,i)=>o.visible=was[i]);while(live.length)kill(0);cookies.length=0}
 quality(fine);warmUp();paintMenu();for(const b of document.querySelectorAll('.q'))b.onclick=()=>{store.set('pk-q',fine?'rask':'pen');dyn=1;chosen=true;quality(!fine);stage=fine?0:2;cool=2;slow0=0;times.length=0;b.blur();if(state=='pause')draw()};
 reset();cam.position.set(0,1.7,4.4);
-window.pk={get s(){return{state,dist,speed,score,lane,py,pw,mag,safe,live,cookies,calls:R.info.render.calls,tris:R.info.render.triangles,avg}},act,power,start,jump(d){const k=d-dist;dist=d;nextRow+=k;nextSide+=k;nextPw+=k;for(const o of live)o.d+=k;for(const c of cookies)c.d+=k},god(){inv=1e9},update,draw,quality,F,grim(){nextGrim=dist;grimD[round]=dist},encode,decode,sealEnc,sealDec,crystal,setCoins,openSheet,closeSheet,dress,get day(){return day},get course(){return course},ev,gotoBoss(){const d=bossAt-70,k=d-dist;while(live.length)kill(0);cookies.length=0;dist=d;nextRow=bossAt;nextSide=d-10;gateD=-99;round=2;nextGrim=1e9},get b(){return boss&&{hp:boss.hp,life:boss.life,mode:boss.mode,n:boss.n,at:bossAt}},get g(){return{chase,gap,caught,round,ratio,stage,cT}},tune,catchNow(){grimCatch()}};
+window.pk={get s(){return{state,dist,speed,score,lane,py,pw,mag,safe,live,cookies,calls:R.info.render.calls,tris:R.info.render.triangles,avg}},act,power,start,jump(d){const k=d-dist;dist=d;nextRow+=k;nextSide+=k;nextPw+=k;for(const o of live)o.d+=k;for(const c of cookies)c.d+=k},god(){inv=1e9},update,draw,quality,F,grim(){nextGrim=dist;grimD[round]=dist},encode,decode,sealEnc,sealDec,crystal,setCoins,openSheet,closeSheet,dress,get day(){return day},get course(){return course},ev,gotoBoss(){const d=bossAt-70,k=d-dist;while(live.length)kill(0);cookies.length=0;dist=d;nextRow=bossAt;nextSide=d-10;gateD=-99;round=2;nextGrim=1e9},get x(){return{xmas,friend,alGot,alAt,hat:gHat.visible,eq,own:[...own]}},get b(){return boss&&{hp:boss.hp,life:boss.life,mode:boss.mode,n:boss.n,at:bossAt}},get g(){return{chase,gap,caught,round,ratio,stage,cT}},tune,catchNow(){grimCatch()}};
 $('bStart').disabled=false;$('bStart').textContent='Start';fromLink();
 requestAnimationFrame(loop);
 </script>
